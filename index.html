@@ -1,0 +1,287 @@
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDan | Tài liệu Kết cấu & Công trình</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #1e2a32; line-height: 1.5; }
+    .header { background: #0b2b26; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .logo h1 { font-size: 32px; letter-spacing: 2px; }
+    .logo span { color: #d4af37; font-weight: normal; }
+    .nav { display: flex; gap: 28px; flex-wrap: wrap; }
+    .nav a { color: #e0e7e6; text-decoration: none; font-weight: 500; cursor: pointer; }
+    .nav a:hover, .nav a.active { color: #d4af37; }
+    .auth { display: flex; gap: 12px; }
+    .auth button { background: #d4af37; color: #0b2b26; border: none; padding: 8px 18px; border-radius: 40px; font-weight: bold; cursor: pointer; }
+    .auth button:hover { background: #e6c45e; }
+    .user-info { display: flex; align-items: center; gap: 12px; }
+    .user-info span { color: #d4af37; }
+    .user-info button { background: #9eb3b0; }
+    .hero { background: linear-gradient(135deg, #eef2f5 0%, #e0e8ee 100%); padding: 40px; text-align: center; }
+    .hero h2 { font-size: 32px; color: #0b2b26; }
+    .container { max-width: 1300px; margin: 40px auto; padding: 0 24px; }
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 2px solid #cbcfd4; }
+    .filter-tabs { display: flex; gap: 20px; }
+    .filter-tab { background: none; border: none; font-size: 16px; font-weight: 600; color: #4a6272; cursor: pointer; padding: 6px 0; }
+    .filter-tab.active { color: #0b2b26; border-bottom: 3px solid #d4af37; }
+    .search-box { display: flex; gap: 8px; }
+    .search-box input { padding: 8px 16px; border-radius: 40px; border: 1px solid #cbd5e1; width: 220px; }
+    .search-box button { background: #0b2b26; color: white; border: none; padding: 8px 18px; border-radius: 40px; cursor: pointer; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-bottom: 48px; }
+    .resource-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: 0.2s; }
+    .resource-card:hover { transform: translateY(-4px); box-shadow: 0 12px 22px rgba(0,0,0,0.1); }
+    .card-header { background: #0b2b26; color: white; padding: 16px 20px; font-weight: bold; font-size: 18px; }
+    .card-body { padding: 20px; }
+    .badge-free { background: #d4af37; color: #0b2b26; padding: 4px 12px; border-radius: 30px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 12px; }
+    .badge-soon { background: #9aaebf; color: #1e2a32; }
+    .btn-download { background: #0b2b26; color: white; border: none; padding: 8px 18px; border-radius: 30px; cursor: pointer; margin-top: 12px; }
+    .btn-download.disabled { background: #b9c2ca; cursor: not-allowed; }
+    .tool-section { background: white; border-radius: 28px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); margin-top: 32px; overflow: hidden; }
+    .tool-header { background: #1e3a3a; color: white; padding: 20px 28px; }
+    .tool-header h3 { font-size: 22px; }
+    .tool-grid { display: flex; flex-wrap: wrap; gap: 24px; padding: 28px; }
+    .input-panel { flex: 1.2; background: #f9fbfd; border-radius: 20px; padding: 20px; }
+    .result-panel { flex: 1; background: #f3f6f9; border-radius: 20px; padding: 20px; }
+    .canvas-panel { flex: 1; background: white; border-radius: 20px; padding: 12px; }
+    .input-group { margin-bottom: 12px; }
+    input, select { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #cfdde6; }
+    button.calc { background: #0b2b26; color: white; width: 100%; padding: 12px; border: none; border-radius: 40px; font-weight: bold; margin-top: 16px; cursor: pointer; }
+    .result-box { background: white; border-radius: 16px; padding: 16px; font-family: monospace; font-size: 15px; line-height: 1.8; border-left: 4px solid #d4af37; }
+    canvas { width: 100%; background: #fef8ed; border-radius: 18px; margin-top: 8px; }
+    footer { background: #0b2b26; color: #9eb3b0; text-align: center; padding: 28px; margin-top: 48px; }
+    .admin-panel { background: #fff8e7; border: 1px solid #d4af37; border-radius: 20px; padding: 20px; margin-bottom: 30px; }
+    .admin-panel h4 { color: #0b2b26; margin-bottom: 12px; }
+    .user-list { list-style: none; }
+    .user-list li { padding: 8px 12px; border-bottom: 1px solid #ddd; font-family: monospace; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
+    .modal-content { background: white; padding: 30px; border-radius: 24px; width: 350px; max-width: 90%; }
+    .modal-content input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 12px; border: 1px solid #ccc; }
+    .modal-content button { width: 100%; padding: 10px; margin-top: 10px; background: #0b2b26; color: white; border: none; border-radius: 40px; cursor: pointer; }
+    .close { float: right; cursor: pointer; font-size: 24px; }
+    @media (max-width: 850px) { .header { flex-direction: column; align-items: stretch; } .tool-grid { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo"><h1>ToDan<span></span></h1><div style="font-size:13px;">Tài liệu kết cấu & công trình</div></div>
+  <div class="nav">
+    <a id="navHome" onclick="navigateTo('home')">HOME</a>
+    <a id="navDiscuss" onclick="navigateTo('discuss')">THẢO LUẬN & CAL</a>
+    <a id="navLib" onclick="navigateTo('library')">KHO TÀI LIỆU</a>
+    <a id="navKnowledge" onclick="navigateTo('knowledge')">KIẾN THỨC</a>
+    <a id="navContact" onclick="navigateTo('contact')">LIÊN HỆ</a>
+  </div>
+  <div id="authSection">
+    <div class="auth"><button onclick="showLoginModal()">Đăng nhập</button><button onclick="showRegisterModal()">Đăng ký</button></div>
+  </div>
+</div>
+
+<div class="hero"><h2>KHO TÀI LIỆU ToDan</h2><p>TCVN, SAP2000, phân tích kết cấu, móng, dầm, cột – tài liệu miễn phí và chờ cập nhật</p></div>
+
+<div class="container">
+  <div id="adminPanel" style="display:none;" class="admin-panel"></div>
+  
+  <div id="mainContent"></div>
+
+  <div class="tool-section">
+    <div class="tool-header"><h3><i class="fas fa-calculator"></i> SƠ BỘ DẦM BTCT</h3></div>
+    <div class="tool-grid">
+      <div class="input-panel">
+        <h4>Thông số dầm</h4>
+        <div class="input-group"><label>L (m)</label><input id="L" value="6.0" step="0.5" oninput="autoChonH()"></div>
+        <div class="input-group"><label>B1 (m)</label><input id="B1" value="4.0"></div>
+        <div class="input-group"><label>B2 (m)</label><input id="B2" value="4.0"></div>
+        <div class="input-group"><label>Số nhịp</label><select id="type" onchange="autoChonH()"><option value="1">1 nhịp</option><option value="2">2 nhịp</option><option value="3">Nhiều nhịp</option></select></div>
+        <div class="input-group"><label>Tường (kN/m²)</label><select id="wallType"><option value="1.8">Đơn 1.8</option><option value="2.7">Nằm 2.7</option><option value="3.3">Đôi 3.3</option></select></div>
+        <div class="input-group"><label>Chiều cao tường (m)</label><input id="Ht" value="3.3"></div>
+        <div class="input-group"><label>Bê tông Rb (MPa)</label><select id="Rb"><option value="11.5">B20</option><option value="14.5" selected>B25</option><option value="17">B30</option></select></div>
+        <div class="input-group"><label>Thép Rs (MPa)</label><select id="Rs"><option value="300">CB300V</option><option value="350" selected>CB400V</option></select></div>
+        <div class="input-group"><label>b (mm)</label><input id="b" value="220"></div>
+        <div class="input-group"><label>H (mm) tự động</label><input id="H" placeholder="auto"></div>
+        <div class="input-group"><label>Thép dưới (n,Ø)</label><input id="n_bot" value="3"> <input id="phi_bot" value="18" style="margin-top:4px;"></div>
+        <div class="input-group"><label>Thép trên (n,Ø)</label><input id="n_top" value="2"> <input id="phi_top" value="16" style="margin-top:4px;"></div>
+        <button class="calc" onclick="tinhToan()"><i class="fas fa-chart-line"></i> TÍNH TOÁN</button>
+      </div>
+      <div class="result-panel"><div class="result-box" id="kq"></div></div>
+      <div class="canvas-panel"><canvas id="momentCanvas" width="500" height="240"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 ToDan – Tài liệu kết cấu công trình</p></footer>
+
+<!-- Modal đăng nhập / đăng ký -->
+<div id="loginModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('loginModal')">&times;</span><h3>Đăng nhập</h3><input type="text" id="loginEmail" placeholder="Email / Tên đăng nhập"><input type="password" id="loginPass" placeholder="Mật khẩu"><button onclick="doLogin()">Đăng nhập</button></div></div>
+<div id="registerModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('registerModal')">&times;</span><h3>Đăng ký</h3><input type="text" id="regName" placeholder="Họ tên"><input type="email" id="regEmail" placeholder="Email"><input type="password" id="regPass" placeholder="Mật khẩu"><button onclick="doRegister()">Đăng ký</button></div></div>
+
+<script>
+// ==================== QUẢN LÝ NGƯỜI DÙNG LOCALSTORAGE ====================
+let users = JSON.parse(localStorage.getItem('todan_users')) || [];
+let currentUser = JSON.parse(sessionStorage.getItem('todan_currentUser')) || null;
+
+// Tạo tài khoản admin mặc định nếu chưa có
+if (!users.find(u => u.email === 'todan')) {
+  users.push({ name: 'ToDan Admin', email: 'todan', password: 'admin123', role: 'admin', createdAt: new Date().toISOString() });
+  localStorage.setItem('todan_users', JSON.stringify(users));
+}
+
+function saveUsers() { localStorage.setItem('todan_users', JSON.stringify(users)); }
+
+function showLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+function showRegisterModal() { document.getElementById('registerModal').style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function doLogin() {
+  let email = document.getElementById('loginEmail').value;
+  let pass = document.getElementById('loginPass').value;
+  let user = users.find(u => u.email === email && u.password === pass);
+  if (user) {
+    currentUser = user;
+    sessionStorage.setItem('todan_currentUser', JSON.stringify(user));
+    closeModal('loginModal');
+    updateUI();
+    alert(`Chào mừng ${user.name}${user.role === 'admin' ? ' (Quản trị viên)' : ''}!`);
+  } else { alert('Sai email hoặc mật khẩu!'); }
+}
+
+function doRegister() {
+  let name = document.getElementById('regName').value;
+  let email = document.getElementById('regEmail').value;
+  let pass = document.getElementById('regPass').value;
+  if (!name || !email || !pass) { alert('Vui lòng nhập đầy đủ'); return; }
+  if (users.find(u => u.email === email)) { alert('Email đã tồn tại!'); return; }
+  let newUser = { name, email, password: pass, role: 'user', createdAt: new Date().toISOString() };
+  users.push(newUser);
+  saveUsers();
+  closeModal('registerModal');
+  alert('Đăng ký thành công! Vui lòng đăng nhập.');
+}
+
+function logout() {
+  currentUser = null;
+  sessionStorage.removeItem('todan_currentUser');
+  updateUI();
+  alert('Đã đăng xuất');
+}
+
+function updateUI() {
+  let authSec = document.getElementById('authSection');
+  if (currentUser) {
+    authSec.innerHTML = `<div class="user-info"><span>👋 ${currentUser.name}${currentUser.role === 'admin' ? ' (Admin)' : ''}</span><button onclick="logout()">Đăng xuất</button></div>`;
+  } else {
+    authSec.innerHTML = `<div class="auth"><button onclick="showLoginModal()">Đăng nhập</button><button onclick="showRegisterModal()">Đăng ký</button></div>`;
+  }
+  // Admin panel
+  let adminPanel = document.getElementById('adminPanel');
+  if (currentUser && currentUser.role === 'admin') {
+    let userList = users.filter(u => u.role !== 'admin').map(u => `<li>📧 ${u.email} | 👤 ${u.name} | 📅 ${new Date(u.createdAt).toLocaleDateString()}</li>`).join('');
+    adminPanel.innerHTML = `<h4><i class="fas fa-chart-line"></i> Quản lý người dùng (Tổng: ${users.length} tài khoản)</h4><ul class="user-list">${userList || '<li>Chưa có người dùng nào</li>'}</ul><button onclick="exportUsers()" style="margin-top:10px; background:#0b2b26; color:white; padding:6px 12px; border-radius:20px;">Xuất danh sách</button>`;
+    adminPanel.style.display = 'block';
+  } else { adminPanel.style.display = 'none'; }
+}
+
+function exportUsers() {
+  let data = users.map(u => `${u.email},${u.name},${u.role},${u.createdAt}`).join('\n');
+  let blob = new Blob(["Email,Tên,Vai trò,Ngày tạo\n" + data], {type: 'text/csv'});
+  let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'todan_users.csv'; a.click();
+}
+
+// ==================== ĐIỀU HƯỚNG TRANG ====================
+function navigateTo(section) {
+  let msg = (currentUser && currentUser.role === 'admin') ? `🔧 Admin: Trang ${section} đang được xây dựng.` : "This section is being updated. Please check back later.";
+  alert(msg);
+}
+
+// ==================== TÍNH DẦM ====================
+function dt(phi) { return Math.PI * phi * phi / 4; }
+function autoChonH() {
+  let L = parseFloat(document.getElementById("L").value);
+  if (!isNaN(L) && L > 0) {
+    let Hraw = L * 1000 / 14;
+    let arr = [250,300,350,400,450,500,550,600,650,700];
+    let best = arr[0];
+    for (let i=1;i<arr.length;i++) if (Math.abs(arr[i]-Hraw) < Math.abs(best-Hraw)) best = arr[i];
+    document.getElementById("H").value = best;
+  }
+}
+
+function tinhToan() {
+  let L = parseFloat(document.getElementById("L").value);
+  let B1 = parseFloat(document.getElementById("B1").value);
+  let B2 = parseFloat(document.getElementById("B2").value);
+  let loaiNhip = parseInt(document.getElementById("type").value);
+  let wallType = parseFloat(document.getElementById("wallType").value);
+  let Ht = parseFloat(document.getElementById("Ht").value);
+  let Rb = parseFloat(document.getElementById("Rb").value);
+  let Rs = parseFloat(document.getElementById("Rs").value);
+  let b = parseFloat(document.getElementById("b").value);
+  let H = parseFloat(document.getElementById("H").value);
+  let n_bot = parseInt(document.getElementById("n_bot").value) || 0;
+  let phi_bot = parseFloat(document.getElementById("phi_bot").value) || 0;
+  let n_top = parseInt(document.getElementById("n_top").value) || 0;
+  let phi_top = parseFloat(document.getElementById("phi_top").value) || 0;
+  if (isNaN(L)||L<=0||isNaN(b)||b<=0||isNaN(H)||H<=0) { alert("Kiểm tra L, b, H"); return; }
+
+  let Bmax = Math.max(B1,B2);
+  let ratio = L/Bmax;
+  let k = (ratio<=1.5)?3.5:((ratio<=2)?2.5:2);
+  let q_san_tt = 12 * (Bmax/k) * 1.3;
+  let q_tuong_tt = wallType * Ht * 1.1;
+  let q_tt = q_san_tt + q_tuong_tt;
+  let M = (loaiNhip===1)? q_tt*L*L/8 : (loaiNhip===2? q_tt*L*L/10 : q_tt*L*L/11);
+  let As_bot = n_bot*dt(phi_bot), As_top = n_top*dt(phi_top);
+  let a_bot = 25+phi_bot/2, a_top=25+phi_top/2, h0=H-a_bot;
+  let x = (Rs*As_bot - Rs*As_top)/(Rb*b);
+  if(x<0) x=0;
+  if(x>0.65*h0) x=0.65*h0;
+  let Mgh = (Rb*b*x*(h0-0.5*x) + Rs*As_top*(h0-a_top))/1e6;
+  let Lmm=L*1000, E=27500, I_gross=b*Math.pow(H,3)/12, I_eff=I_gross*0.5;
+  let q_tc = 12*(Bmax/k) + wallType*Ht;
+  let heso_v = (loaiNhip===1)?5:(loaiNhip===2?4.8:4.5);
+  let f_vong = (heso_v * q_tc * Math.pow(Lmm,4)) / (384*E*I_eff);
+  let limit_vong = Lmm/250;
+  document.getElementById("kq").innerHTML = `Mmax = ${M.toFixed(2)} kNm → ${M <= Mgh ? "Đạt" : "Không đạt"}<br>Mgh = ${Mgh.toFixed(2)} kNm<br>Võng f = ${f_vong.toFixed(2)} mm<br>[f] = ${limit_vong.toFixed(2)} mm → ${f_vong <= limit_vong ? "Đạt" : "Không đạt"}`;
+  drawMoment(M);
+}
+
+function drawMoment(Mmax){
+  let canvas=document.getElementById("momentCanvas");
+  let ctx=canvas.getContext("2d");
+  canvas.width=canvas.clientWidth;
+  canvas.height=canvas.clientHeight;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let margin={left:45,right:25,top:25,bottom:35};
+  let w=canvas.width-margin.left-margin.right;
+  let h=canvas.height-margin.top-margin.bottom;
+  let yBase=margin.top+h;
+  ctx.beginPath();
+  ctx.moveTo(margin.left,yBase);
+  ctx.lineTo(margin.left+w,yBase);
+  ctx.strokeStyle="#2c6e5c";
+  ctx.stroke();
+  if(Mmax<=0) return;
+  let scale=(h*0.6)/Mmax;
+  ctx.beginPath();
+  ctx.strokeStyle="#b45116";
+  ctx.lineWidth=2.5;
+  for(let i=0;i<=200;i++){
+    let t=i/200;
+    let x=margin.left+t*w;
+    let mVal=Mmax*Math.sin(Math.PI*t);
+    let y=yBase-mVal*scale;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+
+window.addEventListener("load",()=>{ autoChonH(); tinhToan(); updateUI(); });
+["L","B1","B2","type","wallType","Ht","Rb","Rs","b","H","n_bot","phi_bot","n_top","phi_top"].forEach(id=>{
+  let el=document.getElementById(id);
+  if(el) el.addEventListener("input",tinhToan);
+});
+</script>
+</body>
+</html>
